@@ -15,9 +15,6 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = {
           "clangd",
-          "bashls",
-          "yamlls",
-          "dockerls",
           "glsl_analyzer"
         },
       })
@@ -27,12 +24,9 @@ return {
       -- nvim-lspconfig still ships the default per-server settings,
       -- so passing {} is enough to use its defaults.
       vim.lsp.config("clangd", {})
-      vim.lsp.config("bashls", {})
-      vim.lsp.config("yamlls", {})
-      vim.lsp.config("dockerls", {})
       vim.lsp.config("glsl_analyzer", {})
 
-      vim.lsp.enable({ "clangd", "bashls", "yamlls", "dockerls" })
+      vim.lsp.enable({ "clangd", "glsl_analyzer" })
 
       -- Keymaps only apply once an LSP client actually attaches to a buffer
       vim.api.nvim_create_autocmd("LspAttach", {
