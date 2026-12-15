@@ -10,6 +10,7 @@ return {
         "json",
         "c",
         "cpp",
+        "python",
       },
 
       highlight = {

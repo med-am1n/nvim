@@ -15,7 +15,9 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = {
           "clangd",
-          "glsl_analyzer"
+          "glsl_analyzer",
+          "basedpyright",
+          "ruff",
         },
       })
 
@@ -25,8 +27,16 @@ return {
       -- so passing {} is enough to use its defaults.
       vim.lsp.config("clangd", {})
       vim.lsp.config("glsl_analyzer", {})
+      vim.lsp.config("basedpyright", {
+        settings = {
+          basedpyright = {
+            analysis = { typeCheckingMode = "standard" },
+          },
+        },
+      })
+      vim.lsp.config("ruff", {})
 
-      vim.lsp.enable({ "clangd", "glsl_analyzer" })
+      vim.lsp.enable({ "clangd", "glsl_analyzer", "basedpyright", "ruff" })
 
       -- Keymaps only apply once an LSP client actually attaches to a buffer
       vim.api.nvim_create_autocmd("LspAttach", {
