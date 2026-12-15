@@ -8,7 +8,6 @@ return {
         "vim",
         "yaml",
         "json",
-        "dockerfile",
         "c",
         "cpp",
       },
